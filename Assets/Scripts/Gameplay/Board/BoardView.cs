@@ -1,0 +1,457 @@
+using System.Collections.Generic;
+using UnityEngine;
+using RaoCuu.Core;
+
+namespace RaoCuu.Gameplay
+{
+    /// <summary>
+    /// Vẽ lưới, cừu và hàng rào từ <see cref="BoardModel"/>. Để trống các prefab thì dùng hình tạm
+    /// (ô vuông, hình tròn) tạo bằng code nên chạy được ngay khi chưa có art.
+    /// Quy ước prefab: sprite 1x1 đơn vị Unity = 1 ô, view sẽ nhân theo Cell Size.
+    /// </summary>
+    [DisallowMultipleComponent]
+    public sealed class BoardView : MonoBehaviour
+    {
+        [Header("Prefab (tuỳ chọn, để trống sẽ dùng hình tạm)")]
+        [SerializeField] SpriteRenderer cellPrefab;
+        [SerializeField] SpriteRenderer fencePrefab;
+        [SerializeField] GameObject sheepPrefab;
+
+        [Header("Kích thước")]
+        [SerializeField] float cellSize = 1f;
+        [SerializeField, Range(0.05f, 0.4f)] float fenceThickness = 0.12f;
+
+        [Header("Màu ô")]
+        [SerializeField] Color cellColorA = new Color(0.62f, 0.82f, 0.45f);
+        [SerializeField] Color cellColorB = new Color(0.56f, 0.76f, 0.40f);
+        [Tooltip("Màu pha vào ô đất đã có đúng 1 cừu.")]
+        [SerializeField] Color happyColor = new Color(0.45f, 0.92f, 0.60f);
+        [Tooltip("Màu pha vào ô đất không có cừu nào.")]
+        [SerializeField] Color emptyColor = new Color(0.90f, 0.55f, 0.45f);
+        [SerializeField, Range(0f, 1f)] float happyBlend = 0.45f;
+        [SerializeField, Range(0f, 1f)] float emptyBlend = 0.45f;
+
+        [Header("Màu rào và cừu")]
+        [SerializeField] Color fenceColor = new Color(0.55f, 0.35f, 0.18f);
+        [SerializeField] Color borderColor = new Color(0.33f, 0.21f, 0.10f);
+        [SerializeField] Color ghostColor = new Color(0.55f, 0.35f, 0.18f, 0.35f);
+        [Tooltip("Chỉ áp dụng cho cừu hình tạm. Cừu từ prefab giữ nguyên màu.")]
+        [SerializeField] Color sheepColor = Color.white;
+        [SerializeField] Color sheepHeadColor = new Color(0.22f, 0.20f, 0.20f);
+
+        [Header("Material (tuỳ chọn)")]
+        [Tooltip("Gán Sprite-Unlit-Default nếu hình bị đen vì thiếu Global Light 2D.")]
+        [SerializeField] Material spriteMaterial;
+
+        [Header("Camera")]
+        [SerializeField] Camera fitCamera;
+        [Tooltip("Khoảng đệm quanh bàn chơi, tính theo ô.")]
+        [SerializeField] float cameraPadding = 0.75f;
+        [Tooltip("Chừa chỗ phía trên cho HUD, tính theo ô.")]
+        [SerializeField] float topReserve = 1.5f;
+        [Tooltip("Chừa chỗ phía dưới cho nút bấm, tính theo ô.")]
+        [SerializeField] float bottomReserve = 1.5f;
+
+        sealed class SheepVisual
+        {
+            public int X;
+            public int Y;
+            public SpriteRenderer Body; // null nếu dùng prefab
+        }
+
+        BoardModel model;
+        Transform cellsRoot;
+        Transform fencesRoot;
+        Transform sheepRoot;
+        SpriteRenderer[,] cellRenderers;
+        readonly Dictionary<Edge, SpriteRenderer> edgeRenderers = new Dictionary<Edge, SpriteRenderer>();
+        readonly List<SheepVisual> sheepVisuals = new List<SheepVisual>();
+        Edge? hoverEdge;
+        bool dirty;
+        float lastAspect;
+
+        public float CellSize => cellSize;
+        public BoardModel Model => model;
+
+        Vector2 Origin => model == null
+            ? Vector2.zero
+            : new Vector2(-model.Width, -model.Height) * 0.5f * cellSize;
+
+        void Awake()
+        {
+            if (fitCamera == null) fitCamera = Camera.main;
+        }
+
+        void OnDestroy()
+        {
+            Clear();
+        }
+
+        void LateUpdate()
+        {
+            if (model == null) return;
+
+            if (fitCamera != null && !Mathf.Approximately(fitCamera.aspect, lastAspect))
+                FitCamera();
+
+            if (dirty) Refresh();
+        }
+
+        // ---------- Dựng và dọn ----------
+
+        public void Build(BoardModel newModel)
+        {
+            Clear();
+            model = newModel;
+            if (model == null) return;
+
+            model.Changed += OnModelChanged;
+
+            cellsRoot = NewRoot("Cells");
+            fencesRoot = NewRoot("Fences");
+            sheepRoot = NewRoot("Sheep");
+
+            BuildCells();
+            BuildEdges();
+            BuildSheep();
+
+            FitCamera();
+            Refresh();
+        }
+
+        public void Clear()
+        {
+            if (model != null)
+            {
+                model.Changed -= OnModelChanged;
+                model = null;
+            }
+
+            if (cellsRoot != null) Destroy(cellsRoot.gameObject);
+            if (fencesRoot != null) Destroy(fencesRoot.gameObject);
+            if (sheepRoot != null) Destroy(sheepRoot.gameObject);
+            cellsRoot = fencesRoot = sheepRoot = null;
+
+            cellRenderers = null;
+            edgeRenderers.Clear();
+            sheepVisuals.Clear();
+            hoverEdge = null;
+            dirty = false;
+        }
+
+        Transform NewRoot(string rootName)
+        {
+            var go = new GameObject(rootName);
+            go.transform.SetParent(transform, false);
+            return go.transform;
+        }
+
+        void BuildCells()
+        {
+            cellRenderers = new SpriteRenderer[model.Width, model.Height];
+            for (int x = 0; x < model.Width; x++)
+            {
+                for (int y = 0; y < model.Height; y++)
+                {
+                    var sr = SpawnSprite(cellPrefab, cellsRoot, $"Cell_{x}_{y}");
+                    sr.transform.localPosition = GridToLocal(new Vector2(x + 0.5f, y + 0.5f));
+                    sr.transform.localScale = new Vector3(cellSize, cellSize, 1f);
+                    sr.sortingOrder = 0;
+                    cellRenderers[x, y] = sr;
+                }
+            }
+        }
+
+        void BuildEdges()
+        {
+            for (int x = 0; x <= model.Width; x++)
+                for (int y = 0; y < model.Height; y++)
+                    CreateEdge(new Edge(EdgeKind.Vertical, x, y));
+
+            for (int x = 0; x < model.Width; x++)
+                for (int y = 0; y <= model.Height; y++)
+                    CreateEdge(new Edge(EdgeKind.Horizontal, x, y));
+        }
+
+        void CreateEdge(Edge e)
+        {
+            var sr = SpawnSprite(fencePrefab, fencesRoot, "Fence_" + e);
+            float t = fenceThickness;
+
+            Vector2 center;
+            Vector2 size;
+            if (e.Kind == EdgeKind.Vertical)
+            {
+                center = new Vector2(e.X, e.Y + 0.5f);
+                size = new Vector2(t, 1f + t);
+            }
+            else
+            {
+                center = new Vector2(e.X + 0.5f, e.Y);
+                size = new Vector2(1f + t, t);
+            }
+
+            sr.transform.localPosition = GridToLocal(center);
+            sr.transform.localScale = new Vector3(size.x * cellSize, size.y * cellSize, 1f);
+            sr.sortingOrder = model.IsBorder(e) ? 6 : 5;
+            edgeRenderers[e] = sr;
+        }
+
+        void BuildSheep()
+        {
+            for (int x = 0; x < model.Width; x++)
+            {
+                for (int y = 0; y < model.Height; y++)
+                {
+                    if (!model.HasSheep(x, y)) continue;
+
+                    GameObject go;
+                    SpriteRenderer body = null;
+
+                    if (sheepPrefab != null)
+                    {
+                        go = Instantiate(sheepPrefab, sheepRoot);
+                        foreach (var r in go.GetComponentsInChildren<SpriteRenderer>())
+                        {
+                            r.sortingOrder = 10;
+                            if (spriteMaterial != null) r.sharedMaterial = spriteMaterial;
+                        }
+                    }
+                    else
+                    {
+                        go = CreatePlaceholderSheep(sheepRoot, out body);
+                    }
+
+                    go.name = $"Sheep_{x}_{y}";
+                    go.transform.localPosition = GridToLocal(new Vector2(x + 0.5f, y + 0.5f));
+                    go.transform.localScale = Vector3.one * cellSize;
+                    sheepVisuals.Add(new SheepVisual { X = x, Y = y, Body = body });
+                }
+            }
+        }
+
+        GameObject CreatePlaceholderSheep(Transform parent, out SpriteRenderer body)
+        {
+            var root = new GameObject("Sheep");
+            root.transform.SetParent(parent, false);
+
+            body = NewSprite(root.transform, "Body", PlaceholderSprites.Circle);
+            body.transform.localScale = Vector3.one * 0.72f;
+            body.color = sheepColor;
+            body.sortingOrder = 10;
+
+            var head = NewSprite(root.transform, "Head", PlaceholderSprites.Circle);
+            head.transform.localPosition = new Vector3(0.28f, 0.12f, 0f);
+            head.transform.localScale = Vector3.one * 0.30f;
+            head.color = sheepHeadColor;
+            head.sortingOrder = 11;
+
+            return root;
+        }
+
+        SpriteRenderer SpawnSprite(SpriteRenderer prefab, Transform parent, string spriteName)
+        {
+            if (prefab == null)
+                return NewSprite(parent, spriteName, PlaceholderSprites.Square);
+
+            var sr = Instantiate(prefab, parent);
+            sr.name = spriteName;
+            if (spriteMaterial != null) sr.sharedMaterial = spriteMaterial;
+            return sr;
+        }
+
+        SpriteRenderer NewSprite(Transform parent, string spriteName, Sprite sprite)
+        {
+            var go = new GameObject(spriteName);
+            go.transform.SetParent(parent, false);
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = sprite;
+            if (spriteMaterial != null) sr.sharedMaterial = spriteMaterial;
+            return sr;
+        }
+
+        // ---------- Cập nhật hình ảnh ----------
+
+        void OnModelChanged() => dirty = true;
+
+        /// <summary>Vẽ lại ngay lập tức (bình thường view tự vẽ lại ở cuối frame khi model đổi).</summary>
+        public void Refresh()
+        {
+            dirty = false;
+            if (model == null) return;
+
+            foreach (var pair in edgeRenderers)
+            {
+                var edge = pair.Key;
+                var sr = pair.Value;
+
+                if (model.IsBorder(edge))
+                {
+                    sr.enabled = true;
+                    sr.color = borderColor;
+                }
+                else if (model.HasFence(edge))
+                {
+                    sr.enabled = true;
+                    sr.color = fenceColor;
+                }
+                else if (hoverEdge.HasValue && hoverEdge.Value.Equals(edge))
+                {
+                    sr.enabled = true;
+                    sr.color = ghostColor;
+                }
+                else
+                {
+                    sr.enabled = false;
+                }
+            }
+
+            var regions = model.Analyze();
+
+            for (int x = 0; x < model.Width; x++)
+            {
+                for (int y = 0; y < model.Height; y++)
+                {
+                    int sheepInRegion = regions.SheepPerRegion[regions.RegionOf[x, y]];
+                    Color c = ((x + y) & 1) == 0 ? cellColorA : cellColorB;
+
+                    if (sheepInRegion == 1) c = Color.Lerp(c, happyColor, happyBlend);
+                    else if (sheepInRegion == 0) c = Color.Lerp(c, emptyColor, emptyBlend);
+
+                    cellRenderers[x, y].color = c;
+                }
+            }
+
+            foreach (var sheep in sheepVisuals)
+            {
+                if (sheep.Body == null) continue;
+                bool happy = regions.SheepPerRegion[regions.RegionOf[sheep.X, sheep.Y]] == 1;
+                sheep.Body.color = happy ? sheepColor : Color.Lerp(sheepColor, Color.gray, 0.18f);
+            }
+        }
+
+        /// <summary>Hiện bóng mờ ở cạnh đang trỏ tới (dùng cho chuột). Truyền null để tắt.</summary>
+        public void SetHoverEdge(Edge? edge)
+        {
+            if (hoverEdge.HasValue == edge.HasValue &&
+                (!edge.HasValue || hoverEdge.Value.Equals(edge.Value)))
+                return;
+
+            hoverEdge = edge;
+            dirty = true;
+        }
+
+        // ---------- Tọa độ ----------
+
+        Vector2 GridToLocal(Vector2 grid) => Origin + grid * cellSize;
+
+        /// <summary>Tọa độ thế giới sang tọa độ lưới (ô (x, y) chiếm [x, x+1) x [y, y+1)).</summary>
+        public Vector2 WorldToGrid(Vector3 world)
+        {
+            if (model == null) return new Vector2(-1f, -1f);
+            Vector3 local = transform.InverseTransformPoint(world);
+            return (new Vector2(local.x, local.y) - Origin) / cellSize;
+        }
+
+        public Vector3 GridToWorld(Vector2 grid)
+        {
+            return transform.TransformPoint(GridToLocal(grid));
+        }
+
+        // ---------- Camera ----------
+
+        /// <summary>Co giãn camera orthographic để vừa bàn chơi ở mọi tỉ lệ màn hình.</summary>
+        public void FitCamera()
+        {
+            if (fitCamera == null || model == null || !fitCamera.orthographic) return;
+
+            lastAspect = fitCamera.aspect;
+
+            float totalW = model.Width * cellSize + 2f * cameraPadding;
+            float totalH = model.Height * cellSize + 2f * cameraPadding + topReserve + bottomReserve;
+            float size = Mathf.Max(totalH * 0.5f, totalW * 0.5f / lastAspect);
+
+            fitCamera.orthographicSize = size;
+
+            Vector3 center = transform.position;
+            Vector3 p = fitCamera.transform.position;
+            p.x = center.x;
+            p.y = center.y + (topReserve - bottomReserve) * 0.5f;
+            fitCamera.transform.position = p;
+        }
+    }
+
+    /// <summary>Sprite tạm tạo bằng code để chạy thử khi chưa có art.</summary>
+    static class PlaceholderSprites
+    {
+        static Sprite square;
+        static Sprite circle;
+
+        public static Sprite Square
+        {
+            get
+            {
+                if (square == null) square = MakeSquare();
+                return square;
+            }
+        }
+
+        public static Sprite Circle
+        {
+            get
+            {
+                if (circle == null) circle = MakeCircle();
+                return circle;
+            }
+        }
+
+        static Sprite MakeSquare()
+        {
+            const int size = 4;
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false)
+            {
+                filterMode = FilterMode.Point,
+                hideFlags = HideFlags.DontSave
+            };
+            var pixels = new Color32[size * size];
+            for (int i = 0; i < pixels.Length; i++) pixels[i] = new Color32(255, 255, 255, 255);
+            tex.SetPixels32(pixels);
+            tex.Apply();
+
+            var sprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), size);
+            sprite.hideFlags = HideFlags.DontSave;
+            return sprite;
+        }
+
+        static Sprite MakeCircle()
+        {
+            const int size = 64;
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false)
+            {
+                filterMode = FilterMode.Bilinear,
+                hideFlags = HideFlags.DontSave
+            };
+
+            var pixels = new Color32[size * size];
+            float c = (size - 1) * 0.5f;
+            float radius = size * 0.5f - 1f;
+
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    float d = Mathf.Sqrt((x - c) * (x - c) + (y - c) * (y - c));
+                    byte a = (byte)(Mathf.Clamp01(radius - d + 0.5f) * 255f);
+                    pixels[y * size + x] = new Color32(255, 255, 255, a);
+                }
+            }
+
+            tex.SetPixels32(pixels);
+            tex.Apply();
+
+            var sprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), size);
+            sprite.hideFlags = HideFlags.DontSave;
+            return sprite;
+        }
+    }
+}

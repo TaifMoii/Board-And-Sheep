@@ -1,0 +1,3311 @@
+{
+ "levels": [
+  {
+   "id": "Level_001",
+   "width": 3,
+   "height": 3,
+   "parFences": 3,
+   "maxFences": 0,
+   "parProven": true,
+   "sheepCells": [
+    {
+     "x": 1,
+     "y": 0
+    },
+    {
+     "x": 1,
+     "y": 2
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": true,
+     "x": 1,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 2
+    }
+   ]
+  },
+  {
+   "id": "Level_002",
+   "width": 3,
+   "height": 3,
+   "parFences": 5,
+   "maxFences": 0,
+   "parProven": true,
+   "sheepCells": [
+    {
+     "x": 0,
+     "y": 1
+    },
+    {
+     "x": 1,
+     "y": 0
+    },
+    {
+     "x": 2,
+     "y": 1
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 1,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 2
+    }
+   ]
+  },
+  {
+   "id": "Level_003",
+   "width": 4,
+   "height": 3,
+   "parFences": 5,
+   "maxFences": 0,
+   "parProven": true,
+   "sheepCells": [
+    {
+     "x": 2,
+     "y": 2
+    },
+    {
+     "x": 1,
+     "y": 0
+    },
+    {
+     "x": 3,
+     "y": 0
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 2
+    }
+   ]
+  },
+  {
+   "id": "Level_004",
+   "width": 4,
+   "height": 4,
+   "parFences": 6,
+   "maxFences": 0,
+   "parProven": true,
+   "sheepCells": [
+    {
+     "x": 2,
+     "y": 2
+    },
+    {
+     "x": 0,
+     "y": 2
+    },
+    {
+     "x": 1,
+     "y": 0
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 1,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 3
+    }
+   ]
+  },
+  {
+   "id": "Level_005",
+   "width": 4,
+   "height": 3,
+   "parFences": 7,
+   "maxFences": 0,
+   "parProven": true,
+   "sheepCells": [
+    {
+     "x": 0,
+     "y": 1
+    },
+    {
+     "x": 1,
+     "y": 0
+    },
+    {
+     "x": 3,
+     "y": 0
+    },
+    {
+     "x": 2,
+     "y": 2
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 1,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 2
+    }
+   ]
+  },
+  {
+   "id": "Level_006",
+   "width": 4,
+   "height": 4,
+   "parFences": 8,
+   "maxFences": 0,
+   "parProven": true,
+   "sheepCells": [
+    {
+     "x": 0,
+     "y": 2
+    },
+    {
+     "x": 3,
+     "y": 1
+    },
+    {
+     "x": 2,
+     "y": 0
+    },
+    {
+     "x": 2,
+     "y": 2
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 0
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 3
+    }
+   ]
+  },
+  {
+   "id": "Level_007",
+   "width": 4,
+   "height": 4,
+   "parFences": 9,
+   "maxFences": 0,
+   "parProven": true,
+   "sheepCells": [
+    {
+     "x": 1,
+     "y": 3
+    },
+    {
+     "x": 2,
+     "y": 2
+    },
+    {
+     "x": 2,
+     "y": 3
+    },
+    {
+     "x": 3,
+     "y": 0
+    },
+    {
+     "x": 3,
+     "y": 1
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 3
+    }
+   ]
+  },
+  {
+   "id": "Level_008",
+   "width": 5,
+   "height": 4,
+   "parFences": 9,
+   "maxFences": 0,
+   "parProven": true,
+   "sheepCells": [
+    {
+     "x": 1,
+     "y": 1
+    },
+    {
+     "x": 4,
+     "y": 2
+    },
+    {
+     "x": 2,
+     "y": 2
+    },
+    {
+     "x": 3,
+     "y": 1
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 0
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 3
+    }
+   ]
+  },
+  {
+   "id": "Level_009",
+   "width": 5,
+   "height": 4,
+   "parFences": 10,
+   "maxFences": 0,
+   "parProven": true,
+   "sheepCells": [
+    {
+     "x": 3,
+     "y": 1
+    },
+    {
+     "x": 4,
+     "y": 2
+    },
+    {
+     "x": 0,
+     "y": 2
+    },
+    {
+     "x": 1,
+     "y": 3
+    },
+    {
+     "x": 4,
+     "y": 0
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 1,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 3
+    }
+   ]
+  },
+  {
+   "id": "Level_010",
+   "width": 5,
+   "height": 5,
+   "parFences": 10,
+   "maxFences": 0,
+   "parProven": true,
+   "sheepCells": [
+    {
+     "x": 3,
+     "y": 3
+    },
+    {
+     "x": 2,
+     "y": 1
+    },
+    {
+     "x": 1,
+     "y": 3
+    },
+    {
+     "x": 0,
+     "y": 1
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 0
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 1,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "id": "Level_011",
+   "width": 5,
+   "height": 5,
+   "parFences": 10,
+   "maxFences": 0,
+   "parProven": true,
+   "sheepCells": [
+    {
+     "x": 4,
+     "y": 0
+    },
+    {
+     "x": 2,
+     "y": 1
+    },
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 3,
+     "y": 3
+    },
+    {
+     "x": 4,
+     "y": 4
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "id": "Level_012",
+   "width": 5,
+   "height": 5,
+   "parFences": 10,
+   "maxFences": 0,
+   "parProven": true,
+   "sheepCells": [
+    {
+     "x": 2,
+     "y": 0
+    },
+    {
+     "x": 3,
+     "y": 4
+    },
+    {
+     "x": 3,
+     "y": 3
+    },
+    {
+     "x": 0,
+     "y": 4
+    },
+    {
+     "x": 4,
+     "y": 0
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "id": "Level_013",
+   "width": 5,
+   "height": 5,
+   "parFences": 12,
+   "maxFences": 0,
+   "parProven": true,
+   "sheepCells": [
+    {
+     "x": 0,
+     "y": 4
+    },
+    {
+     "x": 2,
+     "y": 0
+    },
+    {
+     "x": 0,
+     "y": 3
+    },
+    {
+     "x": 2,
+     "y": 2
+    },
+    {
+     "x": 3,
+     "y": 4
+    },
+    {
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 1,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "id": "Level_014",
+   "width": 6,
+   "height": 5,
+   "parFences": 12,
+   "maxFences": 0,
+   "parProven": true,
+   "sheepCells": [
+    {
+     "x": 1,
+     "y": 2
+    },
+    {
+     "x": 3,
+     "y": 4
+    },
+    {
+     "x": 5,
+     "y": 2
+    },
+    {
+     "x": 4,
+     "y": 2
+    },
+    {
+     "x": 2,
+     "y": 0
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 0
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "id": "Level_015",
+   "width": 6,
+   "height": 5,
+   "parFences": 13,
+   "maxFences": 0,
+   "parProven": true,
+   "sheepCells": [
+    {
+     "x": 1,
+     "y": 2
+    },
+    {
+     "x": 3,
+     "y": 1
+    },
+    {
+     "x": 4,
+     "y": 4
+    },
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 3,
+     "y": 0
+    },
+    {
+     "x": 4,
+     "y": 0
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 0
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "id": "Level_016",
+   "width": 6,
+   "height": 5,
+   "parFences": 14,
+   "maxFences": 0,
+   "parProven": true,
+   "sheepCells": [
+    {
+     "x": 2,
+     "y": 4
+    },
+    {
+     "x": 2,
+     "y": 0
+    },
+    {
+     "x": 4,
+     "y": 2
+    },
+    {
+     "x": 3,
+     "y": 1
+    },
+    {
+     "x": 0,
+     "y": 3
+    },
+    {
+     "x": 2,
+     "y": 1
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "id": "Level_017",
+   "width": 6,
+   "height": 5,
+   "parFences": 15,
+   "maxFences": 0,
+   "parProven": true,
+   "sheepCells": [
+    {
+     "x": 1,
+     "y": 3
+    },
+    {
+     "x": 1,
+     "y": 0
+    },
+    {
+     "x": 5,
+     "y": 1
+    },
+    {
+     "x": 5,
+     "y": 4
+    },
+    {
+     "x": 0,
+     "y": 4
+    },
+    {
+     "x": 0,
+     "y": 1
+    },
+    {
+     "x": 3,
+     "y": 0
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 1,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "id": "Level_018",
+   "width": 6,
+   "height": 6,
+   "parFences": 15,
+   "maxFences": 0,
+   "parProven": true,
+   "sheepCells": [
+    {
+     "x": 2,
+     "y": 0
+    },
+    {
+     "x": 2,
+     "y": 1
+    },
+    {
+     "x": 5,
+     "y": 3
+    },
+    {
+     "x": 0,
+     "y": 3
+    },
+    {
+     "x": 4,
+     "y": 5
+    },
+    {
+     "x": 3,
+     "y": 1
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 0
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 1,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 4
+    }
+   ]
+  },
+  {
+   "id": "Level_019",
+   "width": 6,
+   "height": 6,
+   "parFences": 16,
+   "maxFences": 0,
+   "parProven": false,
+   "sheepCells": [
+    {
+     "x": 2,
+     "y": 0
+    },
+    {
+     "x": 0,
+     "y": 5
+    },
+    {
+     "x": 0,
+     "y": 1
+    },
+    {
+     "x": 3,
+     "y": 4
+    },
+    {
+     "x": 5,
+     "y": 0
+    },
+    {
+     "x": 4,
+     "y": 3
+    },
+    {
+     "x": 5,
+     "y": 1
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 1,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 5
+    },
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 5
+    }
+   ]
+  },
+  {
+   "id": "Level_020",
+   "width": 6,
+   "height": 6,
+   "parFences": 17,
+   "maxFences": 0,
+   "parProven": false,
+   "sheepCells": [
+    {
+     "x": 0,
+     "y": 3
+    },
+    {
+     "x": 2,
+     "y": 2
+    },
+    {
+     "x": 2,
+     "y": 5
+    },
+    {
+     "x": 5,
+     "y": 1
+    },
+    {
+     "x": 2,
+     "y": 4
+    },
+    {
+     "x": 2,
+     "y": 0
+    },
+    {
+     "x": 5,
+     "y": 5
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 0
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 5
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 5
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 5
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 5
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 5
+    }
+   ]
+  },
+  {
+   "id": "Level_021",
+   "width": 6,
+   "height": 6,
+   "parFences": 18,
+   "maxFences": 21,
+   "parProven": false,
+   "sheepCells": [
+    {
+     "x": 2,
+     "y": 2
+    },
+    {
+     "x": 0,
+     "y": 2
+    },
+    {
+     "x": 3,
+     "y": 2
+    },
+    {
+     "x": 4,
+     "y": 5
+    },
+    {
+     "x": 1,
+     "y": 5
+    },
+    {
+     "x": 0,
+     "y": 5
+    },
+    {
+     "x": 3,
+     "y": 0
+    },
+    {
+     "x": 3,
+     "y": 1
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 0
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 1,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 5
+    },
+    {
+     "horizontal": true,
+     "x": 1,
+     "y": 5
+    },
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 5
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 5
+    }
+   ]
+  },
+  {
+   "id": "Level_022",
+   "width": 7,
+   "height": 6,
+   "parFences": 20,
+   "maxFences": 23,
+   "parProven": false,
+   "sheepCells": [
+    {
+     "x": 6,
+     "y": 5
+    },
+    {
+     "x": 0,
+     "y": 4
+    },
+    {
+     "x": 6,
+     "y": 0
+    },
+    {
+     "x": 3,
+     "y": 0
+    },
+    {
+     "x": 4,
+     "y": 5
+    },
+    {
+     "x": 4,
+     "y": 3
+    },
+    {
+     "x": 1,
+     "y": 3
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 6,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 1,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 1,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 5
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 5
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 5
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 5
+    }
+   ]
+  },
+  {
+   "id": "Level_023",
+   "width": 7,
+   "height": 6,
+   "parFences": 21,
+   "maxFences": 24,
+   "parProven": false,
+   "sheepCells": [
+    {
+     "x": 2,
+     "y": 3
+    },
+    {
+     "x": 6,
+     "y": 1
+    },
+    {
+     "x": 3,
+     "y": 2
+    },
+    {
+     "x": 6,
+     "y": 5
+    },
+    {
+     "x": 4,
+     "y": 0
+    },
+    {
+     "x": 3,
+     "y": 3
+    },
+    {
+     "x": 1,
+     "y": 0
+    },
+    {
+     "x": 2,
+     "y": 0
+    },
+    {
+     "x": 5,
+     "y": 0
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 1,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 6,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 6,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 6,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 6,
+     "y": 5
+    },
+    {
+     "horizontal": false,
+     "x": 6,
+     "y": 5
+    }
+   ]
+  },
+  {
+   "id": "Level_024",
+   "width": 7,
+   "height": 6,
+   "parFences": 23,
+   "maxFences": 26,
+   "parProven": false,
+   "sheepCells": [
+    {
+     "x": 0,
+     "y": 4
+    },
+    {
+     "x": 3,
+     "y": 4
+    },
+    {
+     "x": 6,
+     "y": 5
+    },
+    {
+     "x": 4,
+     "y": 2
+    },
+    {
+     "x": 0,
+     "y": 1
+    },
+    {
+     "x": 3,
+     "y": 1
+    },
+    {
+     "x": 1,
+     "y": 3
+    },
+    {
+     "x": 3,
+     "y": 0
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 6,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 1,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 1,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 5
+    },
+    {
+     "horizontal": true,
+     "x": 6,
+     "y": 5
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 5
+    },
+    {
+     "horizontal": false,
+     "x": 6,
+     "y": 5
+    }
+   ]
+  },
+  {
+   "id": "Level_025",
+   "width": 7,
+   "height": 6,
+   "parFences": 23,
+   "maxFences": 26,
+   "parProven": false,
+   "sheepCells": [
+    {
+     "x": 1,
+     "y": 0
+    },
+    {
+     "x": 5,
+     "y": 1
+    },
+    {
+     "x": 1,
+     "y": 5
+    },
+    {
+     "x": 6,
+     "y": 2
+    },
+    {
+     "x": 0,
+     "y": 2
+    },
+    {
+     "x": 5,
+     "y": 4
+    },
+    {
+     "x": 2,
+     "y": 1
+    },
+    {
+     "x": 5,
+     "y": 5
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 6,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 6,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 6,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 6,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 1,
+     "y": 5
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 6,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 5
+    },
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 5
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 5
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 5
+    },
+    {
+     "horizontal": false,
+     "x": 6,
+     "y": 5
+    }
+   ]
+  },
+  {
+   "id": "Level_026",
+   "width": 7,
+   "height": 7,
+   "parFences": 25,
+   "maxFences": 28,
+   "parProven": false,
+   "sheepCells": [
+    {
+     "x": 6,
+     "y": 0
+    },
+    {
+     "x": 4,
+     "y": 3
+    },
+    {
+     "x": 2,
+     "y": 1
+    },
+    {
+     "x": 0,
+     "y": 4
+    },
+    {
+     "x": 4,
+     "y": 6
+    },
+    {
+     "x": 4,
+     "y": 4
+    },
+    {
+     "x": 3,
+     "y": 0
+    },
+    {
+     "x": 5,
+     "y": 4
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 5
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 5
+    },
+    {
+     "horizontal": false,
+     "x": 6,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 5
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 6
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 6
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 6
+    }
+   ]
+  },
+  {
+   "id": "Level_027",
+   "width": 7,
+   "height": 7,
+   "parFences": 26,
+   "maxFences": 29,
+   "parProven": false,
+   "sheepCells": [
+    {
+     "x": 4,
+     "y": 6
+    },
+    {
+     "x": 5,
+     "y": 0
+    },
+    {
+     "x": 3,
+     "y": 4
+    },
+    {
+     "x": 2,
+     "y": 3
+    },
+    {
+     "x": 4,
+     "y": 0
+    },
+    {
+     "x": 0,
+     "y": 4
+    },
+    {
+     "x": 6,
+     "y": 5
+    },
+    {
+     "x": 2,
+     "y": 0
+    },
+    {
+     "x": 2,
+     "y": 1
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 0
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 0
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 6,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 5
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 5
+    },
+    {
+     "horizontal": true,
+     "x": 6,
+     "y": 5
+    },
+    {
+     "horizontal": false,
+     "x": 6,
+     "y": 5
+    },
+    {
+     "horizontal": true,
+     "x": 6,
+     "y": 6
+    }
+   ]
+  },
+  {
+   "id": "Level_028",
+   "width": 7,
+   "height": 7,
+   "parFences": 26,
+   "maxFences": 29,
+   "parProven": false,
+   "sheepCells": [
+    {
+     "x": 5,
+     "y": 6
+    },
+    {
+     "x": 3,
+     "y": 0
+    },
+    {
+     "x": 1,
+     "y": 4
+    },
+    {
+     "x": 6,
+     "y": 6
+    },
+    {
+     "x": 5,
+     "y": 0
+    },
+    {
+     "x": 3,
+     "y": 3
+    },
+    {
+     "x": 1,
+     "y": 6
+    },
+    {
+     "x": 4,
+     "y": 4
+    },
+    {
+     "x": 3,
+     "y": 6
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 6,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 1,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 1,
+     "y": 5
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 5
+    },
+    {
+     "horizontal": true,
+     "x": 1,
+     "y": 6
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 6
+    },
+    {
+     "horizontal": true,
+     "x": 6,
+     "y": 6
+    },
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 6
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 6
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 6
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 6
+    },
+    {
+     "horizontal": false,
+     "x": 6,
+     "y": 6
+    }
+   ]
+  },
+  {
+   "id": "Level_029",
+   "width": 7,
+   "height": 7,
+   "parFences": 27,
+   "maxFences": 30,
+   "parProven": false,
+   "sheepCells": [
+    {
+     "x": 4,
+     "y": 5
+    },
+    {
+     "x": 2,
+     "y": 4
+    },
+    {
+     "x": 0,
+     "y": 3
+    },
+    {
+     "x": 6,
+     "y": 6
+    },
+    {
+     "x": 5,
+     "y": 1
+    },
+    {
+     "x": 6,
+     "y": 0
+    },
+    {
+     "x": 5,
+     "y": 4
+    },
+    {
+     "x": 1,
+     "y": 5
+    },
+    {
+     "x": 5,
+     "y": 2
+    },
+    {
+     "x": 0,
+     "y": 6
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": false,
+     "x": 6,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 6,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 6,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 6,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 1,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 5
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 6,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 5
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 6
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 5
+    },
+    {
+     "horizontal": true,
+     "x": 6,
+     "y": 6
+    },
+    {
+     "horizontal": false,
+     "x": 1,
+     "y": 6
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 6
+    },
+    {
+     "horizontal": false,
+     "x": 6,
+     "y": 6
+    }
+   ]
+  },
+  {
+   "id": "Level_030",
+   "width": 7,
+   "height": 7,
+   "parFences": 28,
+   "maxFences": 31,
+   "parProven": false,
+   "sheepCells": [
+    {
+     "x": 0,
+     "y": 2
+    },
+    {
+     "x": 1,
+     "y": 4
+    },
+    {
+     "x": 6,
+     "y": 0
+    },
+    {
+     "x": 4,
+     "y": 0
+    },
+    {
+     "x": 2,
+     "y": 0
+    },
+    {
+     "x": 6,
+     "y": 2
+    },
+    {
+     "x": 5,
+     "y": 4
+    },
+    {
+     "x": 4,
+     "y": 2
+    },
+    {
+     "x": 3,
+     "y": 4
+    },
+    {
+     "x": 6,
+     "y": 6
+    }
+   ],
+   "solutionFences": [
+    {
+     "horizontal": false,
+     "x": 2,
+     "y": 0
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 1
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 0
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 6,
+     "y": 1
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 6,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 2
+    },
+    {
+     "horizontal": false,
+     "x": 5,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 4,
+     "y": 3
+    },
+    {
+     "horizontal": false,
+     "x": 6,
+     "y": 2
+    },
+    {
+     "horizontal": true,
+     "x": 5,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 6,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 0,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 1,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 2,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 3
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 3,
+     "y": 4
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 4
+    },
+    {
+     "horizontal": true,
+     "x": 3,
+     "y": 5
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 5
+    },
+    {
+     "horizontal": true,
+     "x": 6,
+     "y": 6
+    },
+    {
+     "horizontal": false,
+     "x": 4,
+     "y": 6
+    },
+    {
+     "horizontal": false,
+     "x": 6,
+     "y": 6
+    }
+   ]
+  }
+ ]
+}
