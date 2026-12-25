@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
@@ -25,6 +26,9 @@ namespace RaoCuu.Gameplay
         [SerializeField] Font font;
 
         [SerializeField] string gameTitle = "Rào Cừu";
+
+        [Tooltip("Tên scene của menu chọn game (GameHubMenu). Nếu scene này có trong Build Profiles thì menu có thêm nút \"Danh sách game\" để quay lại. Để trống để không dùng.")]
+        [SerializeField] string hubSceneName = "Hub";
 
         [Tooltip("Ký tự dùng cho ngôi sao. Đổi thành ★ nếu font bạn dùng hỗ trợ ký tự này.")]
         [SerializeField] string starGlyph = "*";
@@ -185,9 +189,17 @@ namespace RaoCuu.Gameplay
             {
                 ShowMenu();
             }
+            else if (menuPanel.gameObject.activeSelf && HubAvailable)
+            {
+                OnHubClicked();
+            }
         }
 
         // ---------- Xử lý nút ----------
+
+        bool HubAvailable => !string.IsNullOrEmpty(hubSceneName) && Application.CanStreamedLevelBeLoaded(hubSceneName);
+
+        void OnHubClicked() => SceneManager.LoadScene(hubSceneName);
 
         void OnSoundClicked()
         {
@@ -343,6 +355,8 @@ namespace RaoCuu.Gameplay
             playButton = NewButton(column, "PlayButton", "Chơi", OnPlayClicked, PrimaryColor, 600f, 160f, 60);
             NewButton(column, "LevelsButton", "Chọn màn", ShowLevels, NormalColor, 600f, 160f, 60);
             soundMenuButton = NewButton(column, "SoundButton", "Âm thanh", OnSoundClicked, NormalColor, 600f, 120f, 48);
+            if (HubAvailable)
+                NewButton(column, "HubButton", "Danh sách game", OnHubClicked, NormalColor, 600f, 120f, 48);
 
             starsTotalText = NewText(column, "StarsTotal", string.Empty, 46, Color.white);
             Fixed(starsTotalText, 900f, 100f);

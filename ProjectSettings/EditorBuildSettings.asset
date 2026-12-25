@@ -6,6 +6,15 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/HUB.unity
+    guid: d43d67b144b0986409cd4587612ebe66
+  - enabled: 1
+    path: Assets/Scenes/FenceGame.unity
+    guid: f0f75589858339641b286ab109bd91a5
+  - enabled: 1
+    path: Assets/Scenes/FindAnimals.unity
+    guid: 1db955453456b0241a6a41600a357b3b
+  - enabled: 1
     path: Assets/Scenes/CountingSheep.unity
     guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:
