@@ -44,6 +44,15 @@ namespace RaoCuu.Data
         [Tooltip("Số rào để đạt 3 sao. 0 = luôn 3 sao.")]
         [Min(0)] public int parFences = 0;
 
+        [Tooltip("Bật: cừu tự đi lại trong bàn, rào sẽ chặn đường. Level này không có gợi ý.")]
+        public bool sheepMove;
+
+        [Tooltip("Số con đầu tiên trong Sheep Cells biến thành sói. Sói cũng phải ở ô đất riêng.")]
+        [Min(0)] public int wolfCount;
+
+        /// <summary>Level có sói luôn là level di chuyển.</summary>
+        public bool AnimalsMove => sheepMove || wolfCount > 0;
+
         [Tooltip("Một lời giải mẫu, dùng cho gợi ý (hint) và để kiểm tra level.")]
         public List<EdgeData> solutionFences = new List<EdgeData>();
 
@@ -53,7 +62,10 @@ namespace RaoCuu.Data
             var cells = new List<(int x, int y)>(sheepCells.Count);
             for (int i = 0; i < sheepCells.Count; i++)
                 cells.Add((sheepCells[i].x, sheepCells[i].y));
-            return new BoardModel(width, height, cells);
+            var board = new BoardModel(width, height, cells);
+            for (int i = 0; i < Mathf.Min(wolfCount, cells.Count); i++)
+                board.MarkWolf(cells[i].x, cells[i].y);
+            return board;
         }
 
         /// <summary>3 sao nếu dùng ít hơn hoặc bằng par, 2 sao nếu hơn tối đa 2 rào, còn lại 1 sao.</summary>

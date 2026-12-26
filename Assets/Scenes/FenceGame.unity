@@ -276,6 +276,8 @@ MonoBehaviour:
   ghostColor: {r: 0.55, g: 0.35, b: 0.18, a: 0.35}
   sheepColor: {r: 1, g: 1, b: 1, a: 1}
   sheepHeadColor: {r: 0.22, g: 0.2, b: 0.2, a: 1}
+  wolfColor: {r: 0.45, g: 0.46, b: 0.52, a: 1}
+  wolfHeadColor: {r: 0.3, g: 0.3, b: 0.36, a: 1}
   spriteMaterial: {fileID: 2100000, guid: f3df7d9e10ec9cb429dbbca102c46c50, type: 2}
   fitCamera: {fileID: 1140930724}
   cameraPadding: 0.75
@@ -301,6 +303,7 @@ MonoBehaviour:
   volume: 0.6
   pitchVariation: 0.08
   minInterval: 0.03
+  musicVolume: 0.35
 --- !u!1 &1140930722
 GameObject:
   m_ObjectHideFlags: 0
@@ -598,6 +601,8 @@ MonoBehaviour:
   continueFromSave: 1
   startLevelIndex: 0
   winDelay: 0.8
+  sheepStepInterval: 1.2
+  wolfFromLevel: 15
 --- !u!114 &2022160136
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -613,6 +618,7 @@ MonoBehaviour:
   game: {fileID: 2022160135}
   font: {fileID: 12800000, guid: e3265ab4bf004d28a9537516768c1c75, type: 3}
   gameTitle: "R\xE0o C\u1EEBu"
+  hubSceneName: Hub
   starGlyph: '*'
   referenceResolution: {x: 1080, y: 1920}
 --- !u!1 &2122420357
@@ -752,7 +758,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2122420357}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 60843d6bf5c2b1b4198ba62415a35891, type: 3}
   m_Name: 

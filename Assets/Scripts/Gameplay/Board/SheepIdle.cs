@@ -28,6 +28,18 @@ namespace RaoCuu.Gameplay
 
         public void Cheer() => Enter(State.Cheer);
 
+        /// <summary>Đi sang ô mới.</summary>
+        public void MoveTo(Vector3 newHome)
+        {
+            home = newHome;
+            state = State.Walk;
+            timer = 0f;
+            duration = 0.4f;
+            from = position;
+            to = newHome;
+            if (Mathf.Abs(to.x - from.x) > 0.01f * cellSize) facing = Mathf.Sign(to.x - from.x);
+        }
+
         void Enter(State next)
         {
             state = next;

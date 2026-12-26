@@ -39,6 +39,9 @@ namespace RaoCuu.Gameplay
         [SerializeField] Color sheepColor = Color.white;
         [SerializeField] Color sheepHeadColor = new Color(0.22f, 0.20f, 0.20f);
 
+        [SerializeField] Color wolfColor = new Color(0.45f, 0.46f, 0.52f);
+        [SerializeField] Color wolfHeadColor = new Color(0.30f, 0.30f, 0.36f);
+
         [Header("Material (tuỳ chọn)")]
         [Tooltip("Gán Sprite-Unlit-Default nếu hình bị đen vì thiếu Global Light 2D.")]
         [SerializeField] Material spriteMaterial;
@@ -58,6 +61,7 @@ namespace RaoCuu.Gameplay
             public int Y;
             public SpriteRenderer[] Wool; // null nếu dùng prefab
             public SheepIdle Idle;
+            public Color Coat;
         }
 
         BoardModel model;
@@ -67,7 +71,9 @@ namespace RaoCuu.Gameplay
         SpriteRenderer[,] cellRenderers;
         readonly Dictionary<Edge, SpriteRenderer> edgeRenderers = new Dictionary<Edge, SpriteRenderer>();
         readonly List<SheepVisual> sheepVisuals = new List<SheepVisual>();
+        readonly HashSet<Edge> shownFences = new HashSet<Edge>();
         Edge? hoverEdge;
+        SpriteRenderer guide;
         bool dirty;
         float lastAspect;
 
@@ -96,6 +102,10 @@ namespace RaoCuu.Gameplay
                 FitCamera();
 
             if (dirty) Refresh();
+
+            // Vạch hướng dẫn nhấp nháy
+            if (guide != null && guide.enabled)
+                guide.color = new Color(1f, 0.9f, 0.2f, 0.35f + 0.55f * Mathf.PingPong(Time.time * 1.8f, 1f));
         }
 
         // ---------- Dựng và dọn ----------
@@ -107,6 +117,7 @@ namespace RaoCuu.Gameplay
             if (model == null) return;
 
             model.Changed += OnModelChanged;
+            model.SheepMoved += OnSheepMoved;
 
             cellsRoot = NewRoot("Cells");
             fencesRoot = NewRoot("Fences");
@@ -125,6 +136,7 @@ namespace RaoCuu.Gameplay
             if (model != null)
             {
                 model.Changed -= OnModelChanged;
+                model.SheepMoved -= OnSheepMoved;
                 model = null;
             }
 
@@ -135,8 +147,10 @@ namespace RaoCuu.Gameplay
 
             cellRenderers = null;
             edgeRenderers.Clear();
+            shownFences.Clear();
             sheepVisuals.Clear();
             hoverEdge = null;
+            guide = null; // đã bị hủy cùng fencesRoot
             dirty = false;
         }
 
@@ -209,7 +223,10 @@ namespace RaoCuu.Gameplay
                     GameObject go;
                     SpriteRenderer[] wool = null;
 
-                    if (sheepPrefab != null)
+                    bool wolf = model.IsWolf(x, y);
+                    Color coat = wolf ? wolfColor : sheepColor;
+
+                    if (sheepPrefab != null && !wolf)
                     {
                         go = Instantiate(sheepPrefab, sheepRoot);
                         foreach (var r in go.GetComponentsInChildren<SpriteRenderer>())
@@ -220,7 +237,8 @@ namespace RaoCuu.Gameplay
                     }
                     else
                     {
-                        go = CreatePlaceholderSheep(sheepRoot, out wool);
+                        go = CreatePlaceholderSheep(sheepRoot, coat, wolf ? wolfHeadColor : sheepHeadColor, out wool);
+                        if (wolf) AddWolfFace(go.transform);
                     }
 
                     go.name = $"Sheep_{x}_{y}";
@@ -228,38 +246,52 @@ namespace RaoCuu.Gameplay
                     go.transform.localScale = Vector3.one * cellSize;
                     var idle = go.AddComponent<SheepIdle>();
                     idle.Init(cellSize);
-                    sheepVisuals.Add(new SheepVisual { X = x, Y = y, Wool = wool, Idle = idle });
+                    sheepVisuals.Add(new SheepVisual { X = x, Y = y, Wool = wool, Idle = idle, Coat = coat });
                 }
             }
         }
 
-        GameObject CreatePlaceholderSheep(Transform parent, out SpriteRenderer[] wool)
+        GameObject CreatePlaceholderSheep(Transform parent, Color coat, Color headColor, out SpriteRenderer[] wool)
         {
             var root = new GameObject("Sheep");
             root.transform.SetParent(parent, false);
             var t = root.transform;
 
             // Hai chân
-            AddDot(t, "LegL", -0.14f, -0.26f, 0.11f, sheepHeadColor, 9);
-            AddDot(t, "LegR", 0.10f, -0.26f, 0.11f, sheepHeadColor, 9);
+            AddDot(t, "LegL", -0.14f, -0.26f, 0.11f, headColor, 9);
+            AddDot(t, "LegR", 0.10f, -0.26f, 0.11f, headColor, 9);
 
             // Lông: nhiều hình tròn chồng nhau cho ra dáng xù
             wool = new[]
             {
-                AddDot(t, "Wool0", -0.04f, -0.02f, 0.52f, sheepColor, 10),
-                AddDot(t, "Wool1", -0.24f, 0.02f, 0.28f, sheepColor, 10),
-                AddDot(t, "Wool2", -0.12f, 0.17f, 0.30f, sheepColor, 10),
-                AddDot(t, "Wool3", 0.10f, 0.15f, 0.28f, sheepColor, 10),
-                AddDot(t, "Wool4", -0.14f, -0.15f, 0.28f, sheepColor, 10),
-                AddDot(t, "Wool5", 0.09f, -0.14f, 0.28f, sheepColor, 10),
+                AddDot(t, "Wool0", -0.04f, -0.02f, 0.52f, coat, 10),
+                AddDot(t, "Wool1", -0.24f, 0.02f, 0.28f, coat, 10),
+                AddDot(t, "Wool2", -0.12f, 0.17f, 0.30f, coat, 10),
+                AddDot(t, "Wool3", 0.10f, 0.15f, 0.28f, coat, 10),
+                AddDot(t, "Wool4", -0.14f, -0.15f, 0.28f, coat, 10),
+                AddDot(t, "Wool5", 0.09f, -0.14f, 0.28f, coat, 10),
             };
 
             // Đầu và mắt
-            AddDot(t, "Head", 0.24f, 0.06f, 0.30f, sheepHeadColor, 11);
+            AddDot(t, "Head", 0.24f, 0.06f, 0.30f, headColor, 11);
             AddDot(t, "EyeL", 0.21f, 0.10f, 0.07f, Color.white, 12);
             AddDot(t, "EyeR", 0.31f, 0.10f, 0.07f, Color.white, 12);
 
             return root;
+        }
+
+        // Hai tai nhọn, đuôi và mắt vàng để phân biệt sói với cừu
+        void AddWolfFace(Transform t)
+        {
+            foreach (float x in new[] { 0.16f, 0.32f })
+            {
+                var ear = AddDot(t, "Ear", x, 0.23f, 0.11f, wolfHeadColor, 11);
+                ear.transform.localScale = new Vector3(0.08f, 0.18f, 1f);
+            }
+            var tail = AddDot(t, "Tail", -0.32f, 0.08f, 0.2f, wolfHeadColor, 9);
+            tail.transform.localScale = new Vector3(0.26f, 0.12f, 1f);
+            AddDot(t, "WolfEyeL", 0.21f, 0.10f, 0.075f, new Color(1f, 0.82f, 0.1f), 13);
+            AddDot(t, "WolfEyeR", 0.31f, 0.10f, 0.075f, new Color(1f, 0.82f, 0.1f), 13);
         }
 
         SpriteRenderer AddDot(Transform parent, string dotName, float x, float y, float size, Color color, int order)
@@ -270,6 +302,22 @@ namespace RaoCuu.Gameplay
             sr.color = color;
             sr.sortingOrder = order;
             return sr;
+        }
+
+        void PlayFenceEffect(SpriteRenderer fence)
+        {
+            var pop = fence.GetComponent<FencePop>();
+            if (pop == null) pop = fence.gameObject.AddComponent<FencePop>();
+            pop.Play();
+
+            for (int i = 0; i < 6; i++)
+            {
+                var dust = NewSprite(fencesRoot, "Dust", PlaceholderSprites.Circle);
+                dust.transform.localPosition = fence.transform.localPosition;
+                dust.color = new Color(0.93f, 0.87f, 0.70f, 0.9f);
+                dust.sortingOrder = 8;
+                dust.gameObject.AddComponent<DustPuff>().Init(cellSize);
+            }
         }
 
         /// <summary>Cho cả đàn nhảy mừng (gọi khi giải xong level).</summary>
@@ -304,6 +352,17 @@ namespace RaoCuu.Gameplay
 
         void OnModelChanged() => dirty = true;
 
+        void OnSheepMoved((int x, int y) from, (int x, int y) to)
+        {
+            var sheep = sheepVisuals.Find(s => s.X == from.x && s.Y == from.y);
+            if (sheep == null) return;
+
+            sheep.X = to.x;
+            sheep.Y = to.y;
+            sheep.Idle.MoveTo(GridToLocal(new Vector2(to.x + 0.5f, to.y + 0.5f)));
+            dirty = true;
+        }
+
         /// <summary>Vẽ lại ngay lập tức (bình thường view tự vẽ lại ở cuối frame khi model đổi).</summary>
         public void Refresh()
         {
@@ -324,6 +383,7 @@ namespace RaoCuu.Gameplay
                 {
                     sr.enabled = true;
                     sr.color = fenceColor;
+                    if (shownFences.Add(edge)) PlayFenceEffect(sr);
                 }
                 else if (hoverEdge.HasValue && hoverEdge.Value.Equals(edge))
                 {
@@ -335,6 +395,9 @@ namespace RaoCuu.Gameplay
                     sr.enabled = false;
                 }
             }
+
+            // Rào đã gỡ thì quên đi, để lần đặt lại vẫn có hiệu ứng
+            shownFences.RemoveWhere(e => !model.HasFence(e));
 
             var regions = model.Analyze();
 
@@ -356,7 +419,7 @@ namespace RaoCuu.Gameplay
             {
                 if (sheep.Wool == null) continue;
                 bool happy = regions.SheepPerRegion[regions.RegionOf[sheep.X, sheep.Y]] == 1;
-                Color woolColor = happy ? sheepColor : Color.Lerp(sheepColor, Color.gray, 0.18f);
+                Color woolColor = happy ? sheep.Coat : Color.Lerp(sheep.Coat, Color.gray, 0.18f);
                 foreach (var r in sheep.Wool) r.color = woolColor;
             }
         }
@@ -370,6 +433,22 @@ namespace RaoCuu.Gameplay
 
             hoverEdge = edge;
             dirty = true;
+        }
+
+        /// <summary>Làm nhấp nháy cạnh nên đặt rào (dùng cho hướng dẫn). Truyền null để tắt.</summary>
+        public void SetGuideEdge(Edge? edge)
+        {
+            if (!edge.HasValue || !edgeRenderers.TryGetValue(edge.Value, out var target))
+            {
+                if (guide != null) guide.enabled = false;
+                return;
+            }
+
+            if (guide == null) guide = NewSprite(fencesRoot, "Guide", PlaceholderSprites.Square);
+            guide.enabled = true;
+            guide.sortingOrder = 7;
+            guide.transform.localPosition = target.transform.localPosition;
+            guide.transform.localScale = target.transform.localScale;
         }
 
         // ---------- Tọa độ ----------

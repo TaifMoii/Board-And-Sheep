@@ -43,6 +43,20 @@ namespace RaoCuu.Gameplay
         [SerializeField] int startLevelIndex;
         [Tooltip("Thời gian chờ (giây) từ lúc giải xong tới khi bắn event LevelCompleted, để kịp chạy hiệu ứng.")]
         [SerializeField] float winDelay = 0.8f;
+        [Tooltip("Level bật Sheep Move: cứ sau từng này giây thì một con cừu bước đi.")]
+        [SerializeField, Min(0.2f)] float sheepStepInterval = 1.2f;
+
+        [Tooltip("Từ level này trở đi (đếm từ 1) luôn có một con sói. 0 = tắt.")]
+        [SerializeField, Min(0)] int wolfFromLevel = 15;
+
+        /// <summary>Level đầu tiên có sói (đếm từ 1), 0 = tắt.</summary>
+        public int WolfFromLevel => wolfFromLevel;
+
+        float sheepTimer;
+        bool hasWolf;
+
+        bool AnimalsMove => hasWolf || CurrentLevel.AnimalsMove;
+        int stepCount;
 
         // ---------- Trạng thái ----------
 
@@ -135,6 +149,68 @@ namespace RaoCuu.Gameplay
             if (Board != null) Board.Changed -= OnBoardChanged;
         }
 
+        void Update()
+        {
+            if (!InputEnabled || Board == null || !AnimalsMove) return;
+
+            sheepTimer += Time.deltaTime;
+            if (sheepTimer < sheepStepInterval) return;
+            sheepTimer = 0f;
+            MoveRandomSheep();
+        }
+
+        /// <summary>
+        /// Mỗi nhịp một con đi. Sói (nhịp chẵn) tiến về cừu gần nhất trong cùng vùng;
+        /// cừu ở gần sói thì bỏ chạy, còn không thì đi lung tung.
+        /// </summary>
+        void MoveRandomSheep()
+        {
+            var regions = Board.Analyze().RegionOf;
+            var sheep = new List<(int x, int y)>();
+            var wolves = new List<(int x, int y)>();
+            for (int x = 0; x < Board.Width; x++)
+                for (int y = 0; y < Board.Height; y++)
+                    if (Board.HasSheep(x, y)) (Board.IsWolf(x, y) ? wolves : sheep).Add((x, y));
+
+            // Khoảng cách tới con gần nhất trong cùng vùng
+            int Nearest(List<(int x, int y)> others, int x, int y)
+            {
+                int best = 99;
+                foreach (var o in others)
+                    if (regions[o.x, o.y] == regions[x, y])
+                        best = Mathf.Min(best, Mathf.Abs(o.x - x) + Mathf.Abs(o.y - y));
+                return best;
+            }
+
+            bool wolfTurn = wolves.Count > 0 && ++stepCount % 2 == 0;
+            var movers = wolfTurn ? wolves : sheep;
+            var threatened = wolfTurn ? null : sheep.FindAll(p => Nearest(wolves, p.x, p.y) <= 2);
+            if (threatened != null && threatened.Count > 0) movers = threatened;
+
+            var best = new List<(int x, int y, int dx, int dy)>();
+            int bestScore = int.MinValue;
+            var steps = new[] { (1, 0), (-1, 0), (0, 1), (0, -1) };
+
+            foreach (var p in movers)
+                foreach (var (dx, dy) in steps)
+                {
+                    if (!Board.CanMoveSheep(p.x, p.y, dx, dy)) continue;
+
+                    int score = 0; // đi ngẫu nhiên
+                    if (wolfTurn) score = -Nearest(sheep, p.x + dx, p.y + dy);
+                    else if (threatened.Count > 0) score = Nearest(wolves, p.x + dx, p.y + dy);
+
+                    if (score < bestScore) continue;
+                    if (score > bestScore) best.Clear();
+                    bestScore = score;
+                    best.Add((p.x, p.y, dx, dy));
+                }
+
+            if (best.Count == 0) return;
+            var m = best[UnityEngine.Random.Range(0, best.Count)];
+            Board.TryMoveSheep(m.x, m.y, m.dx, m.dy);
+        }
+
         void OnApplicationPause(bool paused)
         {
             if (paused) Save?.Save();
@@ -178,10 +254,17 @@ namespace RaoCuu.Gameplay
             CurrentLevel = level;
             CurrentLevelIndex = index;
             HintsUsed = 0;
+            sheepTimer = 0f;
 
             Board = level.CreateBoard();
+
+            // Con đầu tiên trong danh sách thành sói (phải đánh dấu trước khi dựng hình)
+            bool wolfByNumber = wolfFromLevel > 0 && index + 1 >= wolfFromLevel && level.sheepCells.Count > 1;
+            if (wolfByNumber) Board.MarkWolf(level.sheepCells[0].x, level.sheepCells[0].y);
+            hasWolf = wolfByNumber || level.wolfCount > 0;
             Board.Changed += OnBoardChanged;
             view.Build(Board);
+            UpdateGuide();
 
             State = GameState.Playing;
 
@@ -240,7 +323,8 @@ namespace RaoCuu.Gameplay
         /// </summary>
         public bool UseHint()
         {
-            if (!InputEnabled || Board == null || CurrentLevel.solutionFences == null) return false;
+            // Lời giải mẫu tính theo vị trí cừu ban đầu nên không dùng cho level cừu di chuyển
+            if (!InputEnabled || Board == null || AnimalsMove || CurrentLevel.solutionFences == null) return false;
 
             foreach (var data in CurrentLevel.solutionFences)
             {
@@ -298,6 +382,24 @@ namespace RaoCuu.Gameplay
         void OnBoardChanged()
         {
             FenceCountChanged?.Invoke(Board.FenceCount, MaxFences);
+            UpdateGuide();
+        }
+
+        /// <summary>Màn 1 là màn hướng dẫn: chỉ ra rào tiếp theo trong lời giải mẫu.</summary>
+        void UpdateGuide()
+        {
+            Edge? next = null;
+            if (CurrentLevelIndex == 0 && CurrentLevel.solutionFences != null)
+            {
+                foreach (var data in CurrentLevel.solutionFences)
+                {
+                    var edge = data.ToEdge();
+                    if (Board.HasFence(edge)) continue;
+                    next = edge;
+                    break;
+                }
+            }
+            view.SetGuideEdge(next);
         }
 
         void OnCommandsChanged()

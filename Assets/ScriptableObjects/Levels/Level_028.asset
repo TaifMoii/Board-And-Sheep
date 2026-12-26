@@ -27,6 +27,8 @@ MonoBehaviour:
   - {x: 3, y: 6}
   maxFences: 29
   parFences: 26
+  sheepMove: 1
+  wolfCount: 0
   solutionFences:
   - horizontal: 0
     x: 3

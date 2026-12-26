@@ -60,6 +60,7 @@ namespace RaoCuu.Gameplay
         RectTransform levelsContent;
 
         RectTransform hudRoot;
+        Text ruleText;
         Text levelText;
         Text fenceText;
         Button undoButton;
@@ -258,6 +259,12 @@ namespace RaoCuu.Gameplay
         {
             SetScreen(hud: true);
             levelText.text = $"Màn {game.CurrentLevelIndex + 1}";
+            // Dòng chữ hướng dẫn ở màn 1 và ở màn đầu tiên có sói
+            int number = game.CurrentLevelIndex + 1;
+            ruleText.text = number == 1
+                ? "Chạm vào vạch vàng để đặt rào. Mỗi ô đất chỉ được có đúng 1 con cừu."
+                : "Coi chừng sói! Nhốt sói và mỗi con cừu vào một ô đất riêng.";
+            ruleText.gameObject.SetActive(number == 1 || number == game.WolfFromLevel);
             RefreshFenceText(game.FencesUsed, game.MaxFences);
             RefreshButtons();
         }
@@ -472,6 +479,15 @@ namespace RaoCuu.Gameplay
             fenceLayout.preferredHeight = 100f;
 
             NewButton(top, "MenuButton", "Menu", OnMenuClicked, NormalColor, 220f, 100f, 44);
+
+            // Dòng nhắc luật, nằm ngay dưới thanh trên
+            ruleText = NewText(hudRoot, "RuleText", "Coi chừng sói! Nhốt sói và mỗi con cừu vào một ô đất riêng.", 40, GoldColor);
+            var rule = ruleText.rectTransform;
+            rule.anchorMin = new Vector2(0f, 1f);
+            rule.anchorMax = new Vector2(1f, 1f);
+            rule.pivot = new Vector2(0.5f, 1f);
+            rule.anchoredPosition = new Vector2(0f, -140f);
+            rule.sizeDelta = new Vector2(-60f, 120f);
 
             // Thanh dưới: Undo, Redo, Chơi lại, Gợi ý.
             var bottom = NewRect("BottomBar", hudRoot);

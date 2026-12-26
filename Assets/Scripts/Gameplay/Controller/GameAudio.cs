@@ -32,6 +32,8 @@ namespace RaoCuu.Gameplay
 
         readonly List<AudioClip> generatedClips = new List<AudioClip>();
         AudioSource[] pool;
+        AudioSource music;
+        [SerializeField, Range(0f, 1f)] float musicVolume = 0.35f;
         int nextSource;
         float lastPlayTime = -10f;
         int lastFenceCount;
@@ -58,6 +60,15 @@ namespace RaoCuu.Gameplay
                 source.spatialBlend = 0f; // âm 2D
                 pool[i] = source;
             }
+
+            // Nhạc nền nằm trong Assets/Resources nên chạy được cả trên WebGL
+            music = root.AddComponent<AudioSource>();
+            music.clip = Resources.Load<AudioClip>("bgm_meadow");
+            music.loop = true;
+            music.playOnAwake = false;
+            music.spatialBlend = 0f;
+            music.volume = musicVolume;
+            music.Play();
 
             if (placeClip == null) placeClip = Track(ProceduralSfx.Place());
             if (removeClip == null) removeClip = Track(ProceduralSfx.Remove());
@@ -94,6 +105,12 @@ namespace RaoCuu.Gameplay
             foreach (var clip in generatedClips)
                 if (clip != null) Destroy(clip);
             generatedClips.Clear();
+        }
+
+        // Nút Âm thanh Bật/Tắt áp dụng cho cả nhạc nền
+        void Update()
+        {
+            if (music != null) music.mute = !SoundOn;
         }
 
         // ---------- Sự kiện game ----------

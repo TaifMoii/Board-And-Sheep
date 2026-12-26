@@ -69,6 +69,12 @@ namespace RaoCuu.Core
         /// <summary>Bắn ra mỗi khi một rào thực sự thay đổi.</summary>
         public event Action Changed;
 
+        /// <summary>Bắn ra khi một con cừu bước sang ô khác (ô cũ, ô mới).</summary>
+        public event Action<(int x, int y), (int x, int y)> SheepMoved;
+
+        readonly HashSet<(int x, int y)> wolves = new HashSet<(int x, int y)>();
+
+        // Đánh dấu mọi con vật (cả cừu lẫn sói): luật thắng là mỗi vùng đúng 1 con
         readonly bool[,] sheep;
         readonly bool[,] vFence; // [Width + 1, Height]
         readonly bool[,] hFence; // [Width, Height + 1]
@@ -157,6 +163,41 @@ namespace RaoCuu.Core
 
             FenceCount = 0;
             Changed?.Invoke();
+        }
+
+        /// <summary>
+        /// Cho cừu bước sang ô kề bên. Không đi được nếu có rào chắn hoặc ô đích đã có cừu,
+        /// nên số cừu trong mỗi vùng không bao giờ đổi khi cừu di chuyển.
+        /// </summary>
+        public bool CanMoveSheep(int x, int y, int dx, int dy)
+        {
+            if (Math.Abs(dx) + Math.Abs(dy) != 1) return false;
+            int nx = x + dx, ny = y + dy;
+            if (!HasSheep(x, y) || !InBounds(nx, ny) || sheep[nx, ny]) return false;
+
+            bool blocked = dx != 0
+                ? vFence[dx > 0 ? x + 1 : x, y]
+                : hFence[x, dy > 0 ? y + 1 : y];
+            return !blocked;
+        }
+
+        public bool IsWolf(int x, int y) => wolves.Contains((x, y));
+
+        public void MarkWolf(int x, int y)
+        {
+            if (HasSheep(x, y)) wolves.Add((x, y));
+        }
+
+        public bool TryMoveSheep(int x, int y, int dx, int dy)
+        {
+            if (!CanMoveSheep(x, y, dx, dy)) return false;
+            int nx = x + dx, ny = y + dy;
+            if (wolves.Remove((x, y))) wolves.Add((nx, ny));
+
+            sheep[x, y] = false;
+            sheep[nx, ny] = true;
+            SheepMoved?.Invoke((x, y), (nx, ny));
+            return true;
         }
 
         /// <summary>
