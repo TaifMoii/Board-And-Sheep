@@ -329,6 +329,7 @@ namespace RaoCuu.Gameplay
 
             var result = new LevelResult(CurrentLevel, CurrentLevelIndex, fences, stars, isNewBest, HasNextLevel);
 
+            if (view != null) view.Cheer();
             Solved?.Invoke();
             StartCoroutine(RaiseCompletedAfterDelay(result));
         }

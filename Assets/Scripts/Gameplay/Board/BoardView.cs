@@ -56,7 +56,8 @@ namespace RaoCuu.Gameplay
         {
             public int X;
             public int Y;
-            public SpriteRenderer Body; // null nếu dùng prefab
+            public SpriteRenderer[] Wool; // null nếu dùng prefab
+            public SheepIdle Idle;
         }
 
         BoardModel model;
@@ -206,7 +207,7 @@ namespace RaoCuu.Gameplay
                     if (!model.HasSheep(x, y)) continue;
 
                     GameObject go;
-                    SpriteRenderer body = null;
+                    SpriteRenderer[] wool = null;
 
                     if (sheepPrefab != null)
                     {
@@ -219,34 +220,63 @@ namespace RaoCuu.Gameplay
                     }
                     else
                     {
-                        go = CreatePlaceholderSheep(sheepRoot, out body);
+                        go = CreatePlaceholderSheep(sheepRoot, out wool);
                     }
 
                     go.name = $"Sheep_{x}_{y}";
                     go.transform.localPosition = GridToLocal(new Vector2(x + 0.5f, y + 0.5f));
                     go.transform.localScale = Vector3.one * cellSize;
-                    sheepVisuals.Add(new SheepVisual { X = x, Y = y, Body = body });
+                    var idle = go.AddComponent<SheepIdle>();
+                    idle.Init(cellSize);
+                    sheepVisuals.Add(new SheepVisual { X = x, Y = y, Wool = wool, Idle = idle });
                 }
             }
         }
 
-        GameObject CreatePlaceholderSheep(Transform parent, out SpriteRenderer body)
+        GameObject CreatePlaceholderSheep(Transform parent, out SpriteRenderer[] wool)
         {
             var root = new GameObject("Sheep");
             root.transform.SetParent(parent, false);
+            var t = root.transform;
 
-            body = NewSprite(root.transform, "Body", PlaceholderSprites.Circle);
-            body.transform.localScale = Vector3.one * 0.72f;
-            body.color = sheepColor;
-            body.sortingOrder = 10;
+            // Hai chân
+            AddDot(t, "LegL", -0.14f, -0.26f, 0.11f, sheepHeadColor, 9);
+            AddDot(t, "LegR", 0.10f, -0.26f, 0.11f, sheepHeadColor, 9);
 
-            var head = NewSprite(root.transform, "Head", PlaceholderSprites.Circle);
-            head.transform.localPosition = new Vector3(0.28f, 0.12f, 0f);
-            head.transform.localScale = Vector3.one * 0.30f;
-            head.color = sheepHeadColor;
-            head.sortingOrder = 11;
+            // Lông: nhiều hình tròn chồng nhau cho ra dáng xù
+            wool = new[]
+            {
+                AddDot(t, "Wool0", -0.04f, -0.02f, 0.52f, sheepColor, 10),
+                AddDot(t, "Wool1", -0.24f, 0.02f, 0.28f, sheepColor, 10),
+                AddDot(t, "Wool2", -0.12f, 0.17f, 0.30f, sheepColor, 10),
+                AddDot(t, "Wool3", 0.10f, 0.15f, 0.28f, sheepColor, 10),
+                AddDot(t, "Wool4", -0.14f, -0.15f, 0.28f, sheepColor, 10),
+                AddDot(t, "Wool5", 0.09f, -0.14f, 0.28f, sheepColor, 10),
+            };
+
+            // Đầu và mắt
+            AddDot(t, "Head", 0.24f, 0.06f, 0.30f, sheepHeadColor, 11);
+            AddDot(t, "EyeL", 0.21f, 0.10f, 0.07f, Color.white, 12);
+            AddDot(t, "EyeR", 0.31f, 0.10f, 0.07f, Color.white, 12);
 
             return root;
+        }
+
+        SpriteRenderer AddDot(Transform parent, string dotName, float x, float y, float size, Color color, int order)
+        {
+            var sr = NewSprite(parent, dotName, PlaceholderSprites.Circle);
+            sr.transform.localPosition = new Vector3(x, y, 0f);
+            sr.transform.localScale = Vector3.one * size;
+            sr.color = color;
+            sr.sortingOrder = order;
+            return sr;
+        }
+
+        /// <summary>Cho cả đàn nhảy mừng (gọi khi giải xong level).</summary>
+        public void Cheer()
+        {
+            foreach (var sheep in sheepVisuals)
+                if (sheep.Idle != null) sheep.Idle.Cheer();
         }
 
         SpriteRenderer SpawnSprite(SpriteRenderer prefab, Transform parent, string spriteName)
@@ -324,9 +354,10 @@ namespace RaoCuu.Gameplay
 
             foreach (var sheep in sheepVisuals)
             {
-                if (sheep.Body == null) continue;
+                if (sheep.Wool == null) continue;
                 bool happy = regions.SheepPerRegion[regions.RegionOf[sheep.X, sheep.Y]] == 1;
-                sheep.Body.color = happy ? sheepColor : Color.Lerp(sheepColor, Color.gray, 0.18f);
+                Color woolColor = happy ? sheepColor : Color.Lerp(sheepColor, Color.gray, 0.18f);
+                foreach (var r in sheep.Wool) r.color = woolColor;
             }
         }
 
